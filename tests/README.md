@@ -47,9 +47,9 @@ pytest tests/test_converter.py::test_compress_simple_level1
 ## Adding New Tests
 
 1. Add test data to `data/`
-2. Add expected outputs to `data/expected/`
-3. Write test functions in the appropriate test file
-4. Use existing fixtures from `conftest.py` when possible
+1. Add expected outputs to `data/expected/`
+1. Write test functions in the appropriate test file
+1. Use existing fixtures from `conftest.py` when possible
 
 ## Test Coverage
 

@@ -177,7 +177,7 @@ jobs:
 
 ## Enhanced Release Workflow (`.github/workflows/release.yml`)
 
-```yaml
+````yaml
 name: Release
 
 on:
@@ -373,12 +373,12 @@ jobs:
             See automatically generated notes below.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
+````
 
 ## Manual Application Instructions
 
 1. **Copy the CI workflow**: Replace `.github/workflows/push.yml` contents
-2. **Copy the Release workflow**: Replace `.github/workflows/release.yml` contents
+1. **Copy the Release workflow**: Replace `.github/workflows/release.yml` contents
 
 ## Key Improvements
 
@@ -392,10 +392,11 @@ jobs:
 After applying:
 
 1. **Test CI**: Push changes to a branch or create a PR
-2. **Test Release**: Create and push a git tag (`git tag v1.0.0 && git push origin v1.0.0`)
-3. **Verify Artifacts**: Check the release page for binary downloads
+1. **Test Release**: Create and push a git tag (`git tag v1.0.0 && git push origin v1.0.0`)
+1. **Verify Artifacts**: Check the release page for binary downloads
 
 Workflows automatically:
+
 - Run tests on all platforms
 - Build Python distributions
 - Create platform-specific binaries

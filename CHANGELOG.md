@@ -62,4 +62,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial version with basic functionality
 - Python to Phiton conversion
 - Symbol mappings
-- Basic CLI 
+- Basic CLI

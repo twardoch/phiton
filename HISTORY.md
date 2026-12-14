@@ -48,6 +48,7 @@ By late March, the codebase needed structure. The project moved to `src/phiton/`
 ## Enhanced Features (6 months ago)
 
 Spring brought new capabilities:
+
 - Five compression levels
 - CLI options for batch processing
 - Directory handling
@@ -67,6 +68,7 @@ The main issue: Phiton could compress Python well but couldn't reliably decompre
 ## AI Collaboration Begins (9 weeks ago)
 
 On June 23rd, 2025, `google-labs-jules[bot]` joined the project. Its first major contribution (PR #1) included:
+
 - Code modernization
 - Linting fixes
 - A working dephitonizer
@@ -88,6 +90,7 @@ Unlike previous versions, this one documented its approach and limitations.
 ## Documentation Update (8 weeks ago)
 
 PR #3 delivered a complete README rewrite with:
+
 - Installation instructions (`uv` and `pip`)
 - Working CLI examples
 - Python API documentation
@@ -99,11 +102,13 @@ The README expanded from basic description to comprehensive guide.
 ## Build System Implementation (5 weeks ago)
 
 PR #4 added CI/CD with:
+
 - Semantic versioning
 - Multi-platform builds
 - Automated releases
 
 Commit history showed typical development cycle:
+
 ```
 feat(ci): add multi-platform binary build workflows
 chore: remove build artifacts
@@ -148,14 +153,16 @@ Phiton maps Python syntax to mathematical/logical symbols:
 ## Collaboration Model
 
 The project showed effective human-AI teamwork:
+
 1. Human provides vision and domain expertise
-2. AI handles implementation and documentation
-3. Human reviews and directs development
-4. Both iterate toward better solutions
+1. AI handles implementation and documentation
+1. Human reviews and directs development
+1. Both iterate toward better solutions
 
 ## Current Features
 
 Phiton now offers:
+
 - Five compression levels
 - Reliable decompression
 - Support for classes, async/await, type hints
@@ -163,6 +170,7 @@ Phiton now offers:
 - Compression statistics
 
 Example compression (53% size reduction):
+
 ```python
 # Original (100 characters):
 def factorial(n: int) -> int:
@@ -177,6 +185,7 @@ def factorial(n: int) -> int:
 ## Development Insights
 
 This collaboration revealed strengths in both partners:
+
 - AI excels at structured implementation and documentation
 - Humans provide creative direction and meaningful design choices
 - Combined effort produces more robust results than either alone
@@ -184,6 +193,7 @@ This collaboration revealed strengths in both partners:
 ## Future Plans
 
 As of August 2025, planned improvements include:
+
 - Better pattern recognition
 - Enhanced compression algorithms
 - Expanded domain-specific prefixes

@@ -64,8 +64,8 @@ curl -sSf https://raw.githubusercontent.com/twardoch/phiton/main/install.sh | ba
 ### 2. Manual Binary Installation
 
 1. Visit the [releases page](https://github.com/twardoch/phiton/releases)
-2. Download the binary for your system
-3. Move it to a directory in your PATH:
+1. Download the binary for your system
+1. Move it to a directory in your PATH:
 
 ```bash
 # Linux/macOS system-wide
@@ -136,38 +136,38 @@ phiton --help
 
 ### Linux
 
-Built on Ubuntu. Should work on most modern Linux systems.  
+Built on Ubuntu. Should work on most modern Linux systems.\
 If it doesn't:
 
 1. Confirm glibc is installed
-2. Try installing with pip/uv instead
-3. Check execute permissions
+1. Try installing with pip/uv instead
+1. Check execute permissions
 
 ### macOS
 
-Built for recent macOS versions.  
+Built for recent macOS versions.\
 For older systems:
 
 1. Install via pip/uv
-2. Update Xcode command line tools
-3. Allow the binary in System Preferences > Security if needed
+1. Update Xcode command line tools
+1. Allow the binary in System Preferences > Security if needed
 
 ### Windows
 
-Built for Windows 10/11.  
+Built for Windows 10/11.\
 Older versions might need:
 
 1. Installation via pip/uv
-2. Latest Microsoft Visual C++ Redistributable
-3. Running from Command Prompt or PowerShell
+1. Latest Microsoft Visual C++ Redistributable
+1. Running from Command Prompt or PowerShell
 
 ## Troubleshooting
 
 ### Common Issues
 
 1. **Command not found**: Verify the install directory is in your PATH
-2. **Permission denied**: Check execute permissions on the binary
-3. **Version mismatch**: Clear pip cache and reinstall
+1. **Permission denied**: Check execute permissions on the binary
+1. **Version mismatch**: Clear pip cache and reinstall
 
 ### Getting Help
 

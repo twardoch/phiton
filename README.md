@@ -80,55 +80,57 @@ out = phitonize(source_code, config=config)
 
 ## Symbol reference
 
-| Python | Phiton | | Python | Phiton |
-|--------|--------|-|--------|--------|
-| `def` | `ƒ` | | `class` | `Σ` |
-| `return` | `⇐` | | `yield` | `↥` |
-| `if` | `⋔` | | `else` | `⋮` |
-| `for` | `∀` | | `while` | `⟳` |
-| `lambda` | `λ` | | `async/await` | `⊡` |
-| `try` | `⚟` | | `raise` | `↑` |
-| `assert` | `⊪` | | `pass` | `⊘` |
-| `break` | `⊠` | | `continue` | `⋯` |
-| `==` | `≡` | | `!=` | `≠` |
-| `<=` | `≤` | | `>=` | `≥` |
-| `and` | `∧` | | `or` | `∨` |
-| `not` | `¬` | | `in` | `∈` |
-| `None` | `∅` | | `True` | `⊤` |
-| `False` | `⊥` | | `=` | `≔` |
-| `len()` | `ℓ()` | | `range()` | `ℜ()` |
-| `print()` | `Π()` | | `sum()` | `∑()` |
-| `map()` | `∫()` | | `filter()` | `φ()` |
-| block `{…}` | `⟨…⟩` | | statement sep | `→` |
+| Python      | Phiton |     | Python        | Phiton |
+| ----------- | ------ | --- | ------------- | ------ |
+| `def`       | `ƒ`    |     | `class`       | `Σ`    |
+| `return`    | `⇐`    |     | `yield`       | `↥`    |
+| `if`        | `⋔`    |     | `else`        | `⋮`    |
+| `for`       | `∀`    |     | `while`       | `⟳`    |
+| `lambda`    | `λ`    |     | `async/await` | `⊡`    |
+| `try`       | `⚟`    |     | `raise`       | `↑`    |
+| `assert`    | `⊪`    |     | `pass`        | `⊘`    |
+| `break`     | `⊠`    |     | `continue`    | `⋯`    |
+| `==`        | `≡`    |     | `!=`          | `≠`    |
+| `<=`        | `≤`    |     | `>=`          | `≥`    |
+| `and`       | `∧`    |     | `or`          | `∨`    |
+| `not`       | `¬`    |     | `in`          | `∈`    |
+| `None`      | `∅`    |     | `True`        | `⊤`    |
+| `False`     | `⊥`    |     | `=`           | `≔`    |
+| `len()`     | `ℓ()`  |     | `range()`     | `ℜ()`  |
+| `print()`   | `Π()`  |     | `sum()`       | `∑()`  |
+| `map()`     | `∫()`  |     | `filter()`    | `φ()`  |
+| block `{…}` | `⟨…⟩`  |     | statement sep | `→`    |
 
 **Library prefixes:** `numpy` → `№`, `pandas` → `℗`, `os` → `α`, `math` → `Δ`, `json` → `ξ`, `re` → `®`
 
 ## Compression levels
 
-| Level | Description |
-|-------|-------------|
-| 1 | Minimal substitution, maximum readability |
-| 2 | More symbols, redundant whitespace removed |
-| 3 | Full symbol substitution, import optimisation |
-| 4 | Aggressive whitespace removal, shorter forms |
-| 5 | Maximum compression — all non-essential characters removed |
+| Level | Description                                                |
+| ----- | ---------------------------------------------------------- |
+| 1     | Minimal substitution, maximum readability                  |
+| 2     | More symbols, redundant whitespace removed                 |
+| 3     | Full symbol substitution, import optimisation              |
+| 4     | Aggressive whitespace removal, shorter forms               |
+| 5     | Maximum compression — all non-essential characters removed |
 
 All flags (`--comments`, `--type-hints`, `--symbols`, `--minify`) work independently of level.
 
 ## How it works
 
 **Python → Phiton** (`phitonize.py`):
+
 1. Parse source with `ast.parse()`
-2. Walk the AST; map each node type to its Phiton symbol
-3. Replace common patterns (e.g. `if x is None` → `⋔x≡∅`)
-4. Wrap indented blocks in `⟨…⟩`, separate statements with `→`
-5. Apply level-specific `optimize_final()` pass
+1. Walk the AST; map each node type to its Phiton symbol
+1. Replace common patterns (e.g. `if x is None` → `⋔x≡∅`)
+1. Wrap indented blocks in `⟨…⟩`, separate statements with `→`
+1. Apply level-specific `optimize_final()` pass
 
 **Phiton → Python** (`dephitonize.py`):
+
 1. Reconstruct literals (strip `#`, `$`, `「…」` prefixes)
-2. Map Phiton symbols back to Python keywords
-3. Rebuild indentation from `⟨…⟩` and `→`
-4. Clean up spacing with regex passes
+1. Map Phiton symbols back to Python keywords
+1. Rebuild indentation from `⟨…⟩` and `→`
+1. Clean up spacing with regex passes
 
 ## Limitations
 

@@ -6,61 +6,65 @@ description = "Compress Python source into Unicode symbolic notation to fit more
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-keywords = ["python", "compression", "tokens", "llm", "ast", "code-golf", "unicode"]
+keywords = [
+  "python",
+  "compression",
+  "tokens",
+  "llm",
+  "ast",
+  "code-golf",
+  "unicode",
+]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: Implementation :: PyPy",
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
 ]
-dependencies = [
-    "fire>=0.7.0",
-    "loguru>=0.7.3",
-    "rich>=13.9.4",
-]
+dependencies = ["fire>=0.7.0", "loguru>=0.7.3", "rich>=13.9.4"]
 
 [project.optional-dependencies]
 dev = [
-    "black>=25.1.0",
-    "hatch>=1.14.0",
-    "isort>=6.0.1",
-    "mypy>=1.15.0",
-    "pre-commit>=4.1.0",
-    "pyupgrade>=3.19.1",
-    "ruff>=0.9.9",
-    "uv>=0.6.3",
+  "black>=25.1.0",
+  "hatch>=1.14.0",
+  "isort>=6.0.1",
+  "mypy>=1.15.0",
+  "pre-commit>=4.1.0",
+  "pyupgrade>=3.19.1",
+  "ruff>=0.9.9",
+  "uv>=0.6.3",
 ]
 test = [
-    "pytest-benchmark>=5.1.0",
-    "pytest-cov>=6.0.0",
-    "pytest-xdist>=3.6.1",
-    "pytest>=8.3.4",
-    "numpy>=2.2.3",
-    "pandas>=2.2.3",
-    "matplotlib>=3.10.1",
+  "pytest-benchmark>=5.1.0",
+  "pytest-cov>=6.0.0",
+  "pytest-xdist>=3.6.1",
+  "pytest>=8.3.4",
+  "numpy>=2.2.3",
+  "pandas>=2.2.3",
+  "matplotlib>=3.10.1",
 ]
 all = [
-    "black>=25.1.0",
-    "fire>=0.7.0",
-    "hatch>=1.14.0",
-    "isort>=6.0.1",
-    "loguru>=0.7.3",
-    "mypy>=1.15.0",
-    "pre-commit>=4.1.0",
-    "pytest-benchmark>=5.1.0",
-    "pytest-cov>=6.0.0",
-    "pytest-xdist>=3.6.1",
-    "pytest>=8.3.4",
-    "pyupgrade>=3.19.1",
-    "rich>=13.9.4",
-    "ruff>=0.9.9",
-    "uv>=0.6.3",
-    "numpy>=2.2.3",
-    "pandas>=2.2.3",
-    "matplotlib>=3.10.1",
+  "black>=25.1.0",
+  "fire>=0.7.0",
+  "hatch>=1.14.0",
+  "isort>=6.0.1",
+  "loguru>=0.7.3",
+  "mypy>=1.15.0",
+  "pre-commit>=4.1.0",
+  "pytest-benchmark>=5.1.0",
+  "pytest-cov>=6.0.0",
+  "pytest-xdist>=3.6.1",
+  "pytest>=8.3.4",
+  "pyupgrade>=3.19.1",
+  "rich>=13.9.4",
+  "ruff>=0.9.9",
+  "uv>=0.6.3",
+  "numpy>=2.2.3",
+  "pandas>=2.2.3",
+  "matplotlib>=3.10.1",
 
 ]
 
@@ -110,12 +114,12 @@ test = "pytest {args:tests}"
 test-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/phiton --cov=tests {args:tests}"
 type-check = "mypy src/phiton tests"
 lint = [
-    "ruff check src/phiton tests",
-    "ruff format --respect-gitignore src/phiton tests",
+  "ruff check src/phiton tests",
+  "ruff format --respect-gitignore src/phiton tests",
 ]
 fix = [
-    "ruff check  --fix --unsafe-fixes src/phiton tests",
-    "ruff format --respect-gitignore src/phiton tests",
+  "ruff check  --fix --unsafe-fixes src/phiton tests",
+  "ruff format --respect-gitignore src/phiton tests",
 ]
 
 [tool.hatch.envs.lint]
@@ -169,52 +173,52 @@ extend-exclude = ["tests/data"]
 
 [tool.ruff.lint]
 extend-select = [
-    "A",
-    "ARG",
-    "B",
-    "C",
-    "DTZ",
-    "E",
-    "EM",
-    "F",
-    "FBT",
-    "I",
-    "ICN",
-    "ISC",
-    "N",
-    "PLC",
-    "PLE",
-    "PLR",
-    "PLW",
-    "Q",
-    "RUF",
-    "S",
-    "T",
-    "TID",
-    "UP",
-    "W",
-    "YTT",
+  "A",
+  "ARG",
+  "B",
+  "C",
+  "DTZ",
+  "E",
+  "EM",
+  "F",
+  "FBT",
+  "I",
+  "ICN",
+  "ISC",
+  "N",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "Q",
+  "RUF",
+  "S",
+  "T",
+  "TID",
+  "UP",
+  "W",
+  "YTT",
 ]
 ignore = [
-    "ARG001",
-    "E501",
-    "I001",
-    "RUF001",
-    "PLR2004",
-    "EXE003",
-    "ISC001",
-    # The (de)phitonizer is an AST dispatcher: one big, deliberately branchy
-    # function per direction. Complexity/return-count lints fight that shape.
-    "C901",
-    "PLR0911",
-    "PLR0912",
-    "PLR0913",
-    "PLR0915",
-    # Config flags read naturally as positional booleans in this small API.
-    "FBT001",
-    "FBT002",
-    # Phiton symbol strings trip the hardcoded-password heuristic.
-    "S105",
+  "ARG001",
+  "E501",
+  "I001",
+  "RUF001",
+  "PLR2004",
+  "EXE003",
+  "ISC001",
+  # The (de)phitonizer is an AST dispatcher: one big, deliberately branchy
+  # function per direction. Complexity/return-count lints fight that shape.
+  "C901",
+  "PLR0911",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915",
+  # Config flags read naturally as positional booleans in this small API.
+  "FBT001",
+  "FBT002",
+  # Phiton symbol strings trip the hardcoded-password heuristic.
+  "S105",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -228,21 +232,21 @@ filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 log_cli = true
 log_cli_level = "INFO"
 markers = [
-    "benchmark: marks tests as benchmarks (select with '-m benchmark')",
-    "unit: mark a test as a unit test",
-    "integration: mark a test as an integration test",
-    "permutation: tests for permutation functionality",
-    "parameter: tests for parameter parsing",
-    "prompt: tests for prompt parsing",
+  "benchmark: marks tests as benchmarks (select with '-m benchmark')",
+  "unit: mark a test as a unit test",
+  "integration: mark a test as an integration test",
+  "permutation: tests for permutation functionality",
+  "parameter: tests for parameter parsing",
+  "prompt: tests for prompt parsing",
 ]
 norecursedirs = [
-    ".*",
-    "build",
-    "dist",
-    "venv",
-    "__pycache__",
-    "*.egg-info",
-    "_private",
+  ".*",
+  "build",
+  "dist",
+  "venv",
+  "__pycache__",
+  "*.egg-info",
+  "_private",
 ]
 python_classes = ["Test*"]
 python_files = ["test_*.py"]
@@ -256,13 +260,13 @@ histogram = true
 storage = "file"
 save-data = true
 compare = [
-    "min",    # Minimum time
-    "max",    # Maximum time
-    "mean",   # Mean time
-    "stddev", # Standard deviation
-    "median", # Median time
-    "iqr",    # Inter-quartile range
-    "ops",    # Operations per second
-    "rounds", # Number of rounds
+  "min",    # Minimum time
+  "max",    # Maximum time
+  "mean",   # Mean time
+  "stddev", # Standard deviation
+  "median", # Median time
+  "iqr",    # Inter-quartile range
+  "ops",    # Operations per second
+  "rounds", # Number of rounds
 
 ]
